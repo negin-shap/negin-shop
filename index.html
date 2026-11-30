@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝓝𝓮𝓰𝓲𝓷 | محصولات آرایشی و بهداشتی</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+
+<header class="header">
+  <div class="container header-inner">
+   <div class="header-right">
+  <!-- دکمه جستجو 👇 -->
+  <button class="icon-btn" id="openSearchBtn" title="جستجو">🔍</button>
+  <button class="icon-btn theme-btn" id="themeBtn">🌙</button>
+  <a href="cart.html" class="icon-btn">🛒 <span class="badge">0</span></a>
+</div>
+<!-- کادر جستجوی مودال -->
+<div id="searchModal" class="search-modal">
+  <div class="search-modal-content">
+    <button class="close-search" id="closeSearchBtn">✕</button>
+    <h2 style="color: var(--primary); margin-bottom: 15px; text-align: center;">جستجو در 𝓝𝓮𝓰𝓲𝓷</h2>
+    
+    <input type="text" id="modalSearchInput" placeholder="نام محصول، برند یا دسته‌بندی...">
+    
+    <!-- نتایج جستجو اینجا لود میشن -->
+    <div id="modalSearchResults" class="products-grid" style="margin-top: 20px; max-height: 60vh; overflow-y: auto; padding: 10px;"></div>
+  </div>
+</div>
+    <a href="index.html" class="logo">
+      <img src="images/bak4.png" alt="𝓝𝓮𝓰𝓲𝓷">
+    </a>
+    <div class="header-left">
+      <a href="wishlist.html" class="icon-btn">❤️ <span class="badge wish-badge">0</span></a>
+      <a href="contact.html" class="icon-btn">📞 </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero-slider">
+  <div class="slide active">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge-tag">✨ جدید</span>
+        <h1>زیبایی واقعی از اینجا شروع می‌شود</h1>
+        <p>مجموعه‌ای از بهترین محصولات آرایشی و بهداشتی اورجینال با ضمانت اصالت کالا</p>
+        <a href="#categories" class="btn btn-primary">خرید کنید</a>
+      </div>
+      <div class="hero-image"><img src="images/bek.jpg" alt="𝓝𝓮𝓰𝓲𝓷"></div>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge-tag">💄 پیشنهاد ویژه</span>
+        <h1>درخشش پوست با سرم‌های طبیعی</h1>
+        <p>مراقبت روزانه از پوست با محصولات حاوی ویتامین C</p>
+        <a href="#categories" class="btn btn-primary">مشاهده سرم‌ها</a>
+      </div>
+      <div class="hero-image"><img src="images/s4.png" alt="سرم"></div>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge-tag">🌸 عطر</span>
+        <h1>رایحه‌ای که فراموش نمی‌شود</h1>
+        <p>کلکسیونی از عطرهای زنانه و مردانه با ماندگاری بالا</p>
+        <a href="#categories" class="btn btn-primary">خرید عطر</a>
+      </div>
+      <div class="hero-image"><img src="images/aatr.png" alt="عطر"></div>
+    </div>
+  </div>
+  <button class="slider-arrow prev" id="prevSlide">‹</button>
+  <button class="slider-arrow next" id="nextSlide">›</button>
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<section class="categories-banner" id="categories" style="padding: 40px 0;">
+  <div class="container">
+    <h2 class="section-title">خرید بر اساس دسته‌بندی</h2>
+    <div class="cat-banner-grid">
+      <a href="category.html?cat=Facial Skin Care" class="cat-banner-card"><img src="images/1Facial Skin Care.jpg" alt="Facial Skin Care"></a>
+      <a href="category.html?cat=Face Makeup" class="cat-banner-card"><img src="images/2Face Makeup.jpg" alt="Face Makeup"></a>
+      <a href="category.html?cat=Eye and Eyebrow Makeup" class="cat-banner-card"><img src="images/3Eye and Eyebrow Makeup3.jpg" alt="Eye and Eyebrow Makeup"></a>
+      <a href="category.html?cat=Lip Makeup" class="cat-banner-card"><img src="images/4Lip Makeup.jpg" alt="Lip Makeup"></a>
+      <a href="category.html?cat=Body Care" class="cat-banner-card"><img src="images/5Body Care.jpg" alt="Body Care"></a>
+      <a href="category.html?cat=Hair Removal and Shaving" class="cat-banner-card"><img src="images/6Hair Removal and Shavin.jpg" alt="Hair Removal"></a>
+      <a href="category.html?cat=Hair Care" class="cat-banner-card"><img src="images/7Hair Care.jpg" alt="Hair Care"></a>
+      <a href="category.html?cat=Oral and Dental Hygiene" class="cat-banner-card"><img src="images/8Oral and Dental Hygiene.jpg" alt="Oral Care"></a>
+      <a href="category.html?cat=Women's Hygiene" class="cat-banner-card"><img src="images/9Women's Hygiene.jpg" alt="Women's Hygiene"></a>
+      <a href="category.html?cat=Personal Hygiene" class="cat-banner-card"><img src="images/10Personal Hygiene.jpg" alt="Personal Hygiene"></a>
+      <a href="category.html?cat=Perfumes and Fragrances" class="cat-banner-card"><img src="images/11Perfumes and Fragrances.jpg" alt="Perfumes"></a>
+      <a href="category.html?cat=Nail Care and Nail Products" class="cat-banner-card"><img src="images/12Nail Care and Nail Products.jpg" alt="Nail Care"></a>
+      <a href="category.html?cat=Baby and Child Care" class="cat-banner-card"><img src="images/13Baby and Child Care.jpg" alt="Baby Care"></a>
+      <a href="category.html?cat=Makeup Tools and Accessories" class="cat-banner-card"><img src="images/14Makeup Tools and Accessories.jpg" alt="Makeup Tools"></a>
+    </div>
+  </div>
+</section>
+
+<button class="back-btn" onclick="history.back()">➔ بازگشت</button>
+
+<footer class="footer">
+  <!-- ۱. دکمه های بالا -->
+  <div class="footer-features">
+    <a href="shipping.html" class="feature-item"><span class="feature-icon">🚚</span> ارسال رایگان</a>
+    <a href="support.html" class="feature-item"><span class="feature-icon">🎧</span> پشتیبانی ۲۴ ساعته</a>
+  </div>
+  <!-- ۲. آیکون ها (که الان دقیقا زیر دکمه ها اومدن) -->
+  <div class="social-icons-container">
+   <div class="social-icons">
+  <!-- اینستاگرام -->
+  <a href="https://www.instagram.com/bi_nam.6672?gwpx=MTQzZGkybnFzMXhraA==" target="_blank" title="اینستاگرام">
+    <img src="images/instagram.png" alt="اینستاگرام">
+  </a>
+  
+  <!-- تلگرام -->
+  <a href="https://t.me/mahk_81n" target="_blank" title="تلگرام">
+    <img src="images/telegram.png" alt="تلگرام">
+  </a>
+  
+  
+  <!-- بله -->
+  <a href="https://ble.ir/shopnegin" target="_blank" title="بله">
+    <img src="images/bale.png" alt="بله">
+  </a>
+  
+  <!-- ایتا -->
+  <a href="https://eitaa.com/Azpaygah403" target="_blank" title="ایتا">
+    <img src="images/eitaa.png" alt="ایتا">
+  </a>
+</div>
+  </div>
+</div>
+  <div class="footer-bottom"><p>📞 09044298389 © 𝓝𝓮𝓰𝓲𝓷🌸</p></div>
+</footer>
+</div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="active"><span class="nav-icon">🏠</span><span class="nav-text">خانه</span></a>
+  <a href="index.html#categories"><span class="nav-icon">💄</span><span class="nav-text">دسته‌بندی</span></a>
+  <a href="wishlist.html"><span class="nav-icon">❤️</span><span class="nav-text">علاقه‌مندی</span></a>
+  <a href="admin.html"><span class="nav-icon">⚙️</span><span class="nav-text">مدیریت</span></a>
+  <a href="login.html" id="userBtnBottom"><span class="nav-icon">👤</span><span class="nav-text">حساب کاربری</span></a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

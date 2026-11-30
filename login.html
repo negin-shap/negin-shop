@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود / ثبت‌نام | 𝓝𝓮𝓰𝓲𝓷</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <div class="header-right">
+  <!-- دکمه جستجو 👇 -->
+  <button class="icon-btn" id="openSearchBtn" title="جستجو">🔍</button>
+  <button class="icon-btn theme-btn" id="themeBtn">🌙</button>
+  <a href="cart.html" class="icon-btn">🛒 <span class="badge">0</span></a>
+</div>
+<!-- کادر جستجوی مودال -->
+<div id="searchModal" class="search-modal">
+  <div class="search-modal-content">
+    <button class="close-search" id="closeSearchBtn">✕</button>
+    <h2 style="color: var(--primary); margin-bottom: 15px; text-align: center;">جستجو در 𝓝𝓮𝓰𝓲𝓷</h2>
+    
+    <input type="text" id="modalSearchInput" placeholder="نام محصول، برند یا دسته‌بندی...">
+    
+    <!-- نتایج جستجو اینجا لود میشن -->
+    <div id="modalSearchResults" class="products-grid" style="margin-top: 20px; max-height: 60vh; overflow-y: auto; padding: 10px;"></div>
+  </div>
+</div>
+    <a href="index.html" class="logo">
+      <img src="images/bak4.png" alt="𝓝𝓮𝓰𝓲𝓷">
+    </a>
+    <div class="header-left">
+      <a href="wishlist.html" class="icon-btn">❤️ <span class="badge wish-badge">0</span></a>
+      <a href="contact.html" class="icon-btn">📞 </a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-page">
+  <div class="container">
+    <div class="auth-box">
+      
+      <!-- دکمه‌های بالای فرم (تب‌ها) -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="btnLoginTab">ورود</button>
+        <button class="auth-tab" id="btnRegisterTab">ثبت‌نام</button>
+      </div>
+
+      <!-- کانتینر اسلایدر -->
+      <div class="auth-slider-container">
+        <div class="auth-slider-wrapper" id="authSlider">
+          
+          <!-- فرم ورود (اسلاید اول) -->
+          <form id="loginForm" class="auth-form" novalidate>
+            <h2>👋 خوش آمدید</h2>
+            <p style="color: var(--gray); font-size: 14px; margin-bottom: 20px;">برای ادامه وارد حساب خود شوید</p>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display:block; margin-bottom:5px; font-weight:bold;">ایمیل</label>
+              <input type="email" name="email" required placeholder="example@mail.com" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label style="display:block; margin-bottom:5px; font-weight:bold;">رمز عبور</label>
+              <input type="password" name="password" required placeholder="••••••••" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width:100%;">ورود به حساب</button>
+            <p class="form-msg" id="loginMsg" style="text-align:center; margin-top:15px; font-weight:bold;"></p>
+          </form>
+          
+          <!-- فرم ثبت‌نام (اسلاید دوم) -->
+          <form id="registerForm" class="auth-form" novalidate>
+            <h2>✨ ایجاد حساب جدید</h2>
+            <p style="color: var(--gray); font-size: 14px; margin-bottom: 20px;">به خانواده 𝓝𝓮𝓰𝓲𝓷 بپیوندید</p>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display:block; margin-bottom:5px; font-weight:bold;">نام کاربری</label>
+              <input type="text" name="username" required minlength="3" placeholder="حداقل ۳ کاراکتر" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display:block; margin-bottom:5px; font-weight:bold;">ایمیل</label>
+              <input type="email" name="email" required placeholder="example@mail.com" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 15px;">
+              <label style="display:block; margin-bottom:5px; font-weight:bold;">رمز عبور</label>
+              <input type="password" name="password" required minlength="6" placeholder="حداقل ۶ کاراکتر" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label style="display:block; margin-bottom:5px; font-weight:bold;">تکرار رمز عبور</label>
+              <input type="password" name="confirm" required placeholder="تکرار رمز عبور" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-family:inherit;">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width:100%;">ثبت‌نام</button>
+            <p class="form-msg" id="registerMsg" style="text-align:center; margin-top:15px; font-weight:bold;"></p>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<button class="back-btn" onclick="history.back()">➔ بازگشت</button>
+
+<footer class="footer">
+  
+  <!-- ۱. دکمه های بالا -->
+  <div class="footer-features">
+    <a href="shipping.html" class="feature-item"><span class="feature-icon">🚚</span> ارسال رایگان</a>
+    <a href="support.html" class="feature-item"><span class="feature-icon">🎧</span> پشتیبانی ۲۴ ساعته</a>
+  </div>
+ <!-- ۲. آیکون ها (که الان دقیقا زیر دکمه ها اومدن) -->
+  <div class="social-icons-container">
+   <div class="social-icons">
+  <!-- اینستاگرام -->
+  <a href="https://www.instagram.com/bi_nam.6672?gwpx=MTQzZGkybnFzMXhraA==" target="_blank" title="اینستاگرام">
+    <img src="images/instagram.png" alt="اینستاگرام">
+  </a>
+  
+  <!-- تلگرام -->
+  <a href="https://t.me/mahk_81n" target="_blank" title="تلگرام">
+    <img src="images/telegram.png" alt="تلگرام">
+  </a>
+  
+  
+  <!-- بله -->
+  <a href="https://ble.ir/shopnegin" target="_blank" title="بله">
+    <img src="images/bale.png" alt="بله">
+  </a>
+  
+  <!-- ایتا -->
+  <a href="https://eitaa.com/Azpaygah403" target="_blank" title="ایتا">
+    <img src="images/eitaa.png" alt="ایتا">
+  </a>
+</div>
+  </div>
+</div>
+  <div class="footer-bottom"><p>📞 09044298389 © 𝓝𝓮𝓰𝓲𝓷🌸</p></div>
+</footer>
+</div>
+</footer>
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">🏠</span><span class="nav-text">خانه</span></a>
+  <a href="index.html#categories"><span class="nav-icon">💄</span><span class="nav-text">دسته‌بندی</span></a>
+  <a href="wishlist.html"><span class="nav-icon">❤️</span><span class="nav-text">علاقه‌مندی</span></a>
+  <a href="admin.html"><span class="nav-icon">⚙️</span><span class="nav-text">مدیریت</span></a>
+  <a href="login.html" class="active" id="userBtnBottom"><span class="nav-icon">👤</span><span class="nav-text">حساب کاربری</span></a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
