@@ -2,11 +2,20 @@
    ۱. دیتابیس محصولات و توابع پایه
    ========================================================== */
 const DEFAULT_PRODUCTS = [
-  { id: 1, name: "سرم ویتامین C", brand: "Skin Code", code: "S-101", price: 650000, category: "Facial Skin Care", desc: "روشن‌کننده و ضد لک.", image: "images/widamin c.png" },
-  { id: 2, name: "پنگک", brand: "Golden Rose", code: "G-201", price: 480000, category: "Face Makeup", desc: "پوشش طبیعی و یکدست.", image: "images/pegeg.png" },
+  { id: 1, name: "سرم ویتامین C", brand: "Skin Code", code: "S-101", price: 650000, category: "Facial Skin Care", desc: "روشن‌کننده و ضد لک.", image: "images/cat-facial-skincare.jpg" },
+  { id: 2, name: "کرم پودر", brand: "Golden Rose", code: "G-201", price: 480000, category: "Face Makeup", desc: "پوشش طبیعی و یکدست.", image: "images/cat-face-makeup.jpg" },
   { id: 3, name: "ریمل حجم‌دهنده", brand: "Essence", code: "E-301", price: 320000, category: "Eye and Eyebrow Makeup", desc: "حجم و کشیدگی فوق‌العاده.", image: "images/cat-eye-makeup.jpg" },
   { id: 4, name: "رژ لب مات", brand: "NOTE", code: "N-401", price: 250000, category: "Lip Makeup", desc: "رنگ ثابت و ماندگار.", image: "images/cat-lip-makeup.jpg" },
-  { id: 5, name: "لوسیون بدن", brand: "Vaseline", code: "V-501", price: 280000, category: "Body Care", desc: "آبرسانی عمیق.", image: "images/cat-body-care.jpg" }
+  { id: 5, name: "لوسیون بدن", brand: "Vaseline", code: "V-501", price: 280000, category: "Body Care", desc: "آبرسانی عمیق.", image: "images/cat-body-care.jpg" },
+  { id: 6, name: "کرم موبر", brand: "Veet", code: "V-601", price: 150000, category: "Hair Removal and Shaving", desc: "مناسب پوست‌های حساس.", image: "images/cat-hair-removal.jpg" },
+  { id: 7, name: "شامپو کراتینه", brand: "Keratin", code: "K-701", price: 350000, category: "Hair Care", desc: "مناسب موهای آسیب دیده.", image: "images/cat-hair-care.jpg" },
+  { id: 8, name: "خمیر دندان", brand: "Oral-B", code: "O-801", price: 85000, category: "Oral and Dental Hygiene", desc: "سفیدکننده و ضد پوسیدگی.", image: "images/cat-oral-care.jpg" },
+  { id: 9, name: "نوار بهداشتی", brand: "My Lady", code: "M-901", price: 95000, category: "Women's Hygiene", desc: "جذب بالا و راحت.", image: "images/cat-womens-hygiene.jpg" },
+  { id: 10, name: "شامپو بدن", brand: "Dove", code: "D-011", price: 210000, category: "Personal Hygiene", desc: "پاک‌کنندگی ملایم.", image: "images/cat-personal-hygiene.jpg" },
+  { id: 11, name: "ادکلن زنانه", brand: "Chanel", code: "C-111", price: 4500000, category: "Perfumes and Fragrances", desc: "رایحه گلی و ماندگار.", image: "images/cat-perfumes.jpg" },
+  { id: 12, name: "لاک ناخن", brand: "NOTE", code: "N-121", price: 120000, category: "Nail Care and Nail Products", desc: "خشک سریع و ماندگار.", image: "images/cat-nail-care.jpg" },
+  { id: 13, name: "شامپو بچه", brand: "Sanosan", code: "S-131", price: 180000, category: "Baby and Child Care", desc: "شوینده ملایم بدون اشک.", image: "images/cat-baby-care.jpg" },
+  { id: 14, name: "براش آرایشی", brand: "ENZO", code: "E-141", price: 320000, category: "Makeup Tools and Accessories", desc: "براش پودر با موهای نرم.", image: "images/cat-makeup-tools.jpg" }
 ];
 
 const CATEGORY_NAMES_FA = {
@@ -62,7 +71,22 @@ function writeLS(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
 
 /* ==========================================================
-   ۲. سبد خرید و علاقه‌مندی‌ها
+   ۲. اتصال به ربات تلگرام
+   ========================================================== */
+function sendTelegramMessage(message) {
+  const BOT_TOKEN = '9023409058:AAG3VWZ7m9HOzv3fWJxK3zpexkJOV_MzKfQ'; // توکن ربات
+  const CHAT_ID = '8263676566'; // آیدی عددی شما
+  
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+  }).catch(err => console.log('خطا در ارسال به تلگرام:', err));
+}
+
+
+/* ==========================================================
+   ۳. سبد خرید و علاقه‌مندی‌ها
    ========================================================== */
 const getCart = () => readLS(KEYS.cart, []);
 const saveCart = c => { writeLS(KEYS.cart, c); updateBadges(); };
@@ -98,7 +122,7 @@ function toggleWishlist(id) {
 
 
 /* ==========================================================
-   ۳. تم و نشانگرها
+   ۴. تم و نشانگرها
    ========================================================== */
 function applyTheme() { 
   const dark = localStorage.getItem(KEYS.theme) === 'dark'; 
@@ -123,7 +147,7 @@ function updateBadges() {
 
 
 /* ==========================================================
-   ۴. احراز هویت (ورود/ثبت‌نام)
+   ۵. احراز هویت (ورود/ثبت‌نام)
    ========================================================== */
 const getUsers = () => readLS(KEYS.users, []);
 const getCurrentUser = () => readLS(KEYS.user, null);
@@ -151,9 +175,33 @@ function updateUserDisplay() {
   } 
 }
 
+function register({ username, email, password }) {
+  if (getUsers().some(u => u.email.toLowerCase() === email.toLowerCase())) {
+    return { ok: false, msg: 'این ایمیل قبلاً ثبت شده' };
+  }
+
+  const user = { username, email, password };
+  const users = getUsers();
+  users.push(user);
+  writeLS(KEYS.users, users);
+  writeLS(KEYS.user, { username, email });
+
+  // 👇 ارسال پیام ثبت‌نام به تلگرام
+  sendTelegramMessage(`🔔 کاربر جدید ثبت‌نام کرد!\n\n👤 نام کاربری: ${username}\n📧 ایمیل: ${email}`);
+
+  return { ok: true, msg: `✅ خوش آمدید ${username}!` };
+}
+
+function login({ email, password }) { 
+  const u = getUsers().find(x => x.email.toLowerCase() === email.toLowerCase() && x.password === password); 
+  if (!u) return { ok: false, msg: 'ایمیل یا رمز اشتباه است' }; 
+  writeLS(KEYS.user, { username: u.username, email: u.email }); 
+  return { ok: true, msg: `✅ خوش آمدید ${u.username}!` }; 
+}
+
 
 /* ==========================================================
-   ۵. رندر صفحات (محصولات، دسته‌بندی، سبد و...)
+   ۶. رندر صفحات (محصولات، دسته‌بندی، سبد و...)
    ========================================================== */
 function productCardHTML(p) { 
   const w = isInWishlist(p.id); 
@@ -280,7 +328,7 @@ function initSlider() {
 
 
 /* ==========================================================
-   ۶. رویدادهای کلیک سراسری
+   ۷. رویدادهای کلیک سراسری
    ========================================================== */
 document.addEventListener('click', e => { 
   const add = e.target.closest('[data-add]'); 
@@ -297,7 +345,7 @@ document.addEventListener('click', e => {
 
 
 /* ==========================================================
-   ۷. راه‌اندازی اولیه، اسلایدر لاگین و پنل مدیریت
+   ۸. راه‌اندازی اولیه، اسلایدر لاگین، فرم تماس و پنل مدیریت
    ========================================================== */
 let editingProductId = null; // برای تشخیص حالت ویرایش در پنل ادمین
 
@@ -331,6 +379,53 @@ document.addEventListener('DOMContentLoaded', () => {
       authSlider.classList.add('show-register');
       btnRegisterTab.classList.add('active');
       btnLoginTab.classList.remove('active');
+    });
+  }
+
+  // --- منطق ارسال فرم‌های ورود و ثبت‌نام ---
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) {
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault(); const msg = document.getElementById('loginMsg'); const email = loginForm.email.value.trim(); const pass = loginForm.password.value;
+      if (!email || !pass) return setFormMsg(msg, '⚠️ همه فیلدها را پر کنید', 'error');
+      const res = login({ email, password: pass }); setFormMsg(msg, res.msg, res.ok ? 'success' : 'error');
+      if (res.ok) { updateUserDisplay(); setTimeout(() => { const r = new URLSearchParams(location.search).get('redirect'); location.href = r || 'index.html'; }, 1200); }
+    });
+  }
+
+  const regForm = document.getElementById('registerForm');
+  if (regForm) {
+    regForm.addEventListener('submit', e => {
+      e.preventDefault(); const msg = document.getElementById('registerMsg'); const u = regForm.username.value.trim(); const em = regForm.email.value.trim(); const p1 = regForm.password.value; const p2 = regForm.confirm.value;
+      if (!u || !em || !p1 || !p2) return setFormMsg(msg, '⚠️ همه فیلدها را پر کنید', 'error');
+      if (u.length < 3) return setFormMsg(msg, '⚠️ نام کاربری حداقل ۳ کاراکتر', 'error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return setFormMsg(msg, '⚠️ ایمیل معتبر نیست', 'error');
+      if (p1.length < 6) return setFormMsg(msg, '⚠️ رمز حداقل ۶ کاراکتر', 'error');
+      if (p1 !== p2) return setFormMsg(msg, '⚠️ رمزها یکسان نیستند', 'error');
+      const res = register({ username: u, email: em, password: p1 }); setFormMsg(msg, res.msg, res.ok ? 'success' : 'error');
+      if (res.ok) { updateUserDisplay(); setTimeout(() => location.href = 'index.html', 1200); }
+    });
+  }
+
+  // --- منطق فرم تماس با ما (اتصال به تلگرام) ---
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const msgEl = document.getElementById('contactMsg');
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+      const text = contactForm.message.value.trim();
+      
+      if (!name || !email || !text) return setFormMsg(msgEl, '⚠️ همه فیلدها را پر کنید', 'error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setFormMsg(msgEl, '⚠️ ایمیل معتبر نیست', 'error');
+      
+      setFormMsg(msgEl, '✅ پیام شما ارسال شد. به‌زودی پاسخ می‌دهیم.', 'success'); 
+      
+      // 👇 ارسال پیام فرم تماس به تلگرام
+      sendTelegramMessage(`📬 پیام جدید از فرم تماس!\n\n👤 نام: ${name}\n📧 ایمیل: ${email}\n📝 متن: ${text}`);
+      
+      contactForm.reset();
     });
   }
 
@@ -415,6 +510,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// توابع کمکی برای فرم‌ها
+function setFormMsg(el, msg, type) { el.textContent = msg; el.className = 'form-msg ' + (type || ''); }
+
 // توابع سراسری برای دکمه‌های پنل ادمین
 window.editProduct = function(id) {
   let currentProducts = JSON.parse(localStorage.getItem('negin_products')) || PRODUCTS;
@@ -445,58 +543,3 @@ window.deleteProduct = function(id) {
     location.reload(); 
   }
 };
-/* ==========================================================
-   منطق کارکرد کادر جستجو (Search Modal)
-   ========================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  const openSearchBtn = document.getElementById('openSearchBtn');
-  const closeSearchBtn = document.getElementById('closeSearchBtn');
-  const searchModal = document.getElementById('searchModal');
-  const modalSearchInput = document.getElementById('modalSearchInput');
-  const modalSearchResults = document.getElementById('modalSearchResults');
-
-  if (openSearchBtn && searchModal) {
-    // باز کردن کادر
-    openSearchBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      searchModal.classList.add('active');
-      setTimeout(() => modalSearchInput.focus(), 100); // فوکوس روی اینپوت
-    });
-
-    // بستن کادر
-    closeSearchBtn.addEventListener('click', () => {
-      searchModal.classList.remove('active');
-    });
-
-    // بستن با کلیک بیرون از کادر
-    searchModal.addEventListener('click', (e) => {
-      if (e.target === searchModal) {
-        searchModal.classList.remove('active');
-      }
-    });
-
-    // جستجوی لحظه‌ای
-    modalSearchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      
-      if (query.length < 2) {
-        modalSearchResults.innerHTML = '<p style="width:100%; text-align:center; color:var(--gray);">حداقل ۲ حرف بنویسید...</p>';
-        return;
-      }
-
-      // فیلتر محصولات
-      const results = PRODUCTS.filter(p => 
-        p.name.toLowerCase().includes(query) || 
-        p.brand.toLowerCase().includes(query) || 
-        p.category.toLowerCase().includes(query)
-      );
-
-      if (results.length === 0) {
-        modalSearchResults.innerHTML = '<p style="width:100%; text-align:center; color:var(--gray);">محصولی یافت نشد! ❌</p>';
-      } else {
-        // استفاده از تابع ساخت کارت محصول که قبلا نوشتیم
-        modalSearchResults.innerHTML = results.map(productCardHTML).join('');
-      }
-    });
-  }
-});
