@@ -160,7 +160,15 @@
   <a href="admin.html"><span class="nav-icon">⚙️</span><span class="nav-text">مدیریت</span></a>
   <a href="login.html" id="userBtnBottom"><span class="nav-icon">👤</span><span class="nav-text">حساب کاربری</span></a>
 </nav>
-
+<!-- اسکریپت EmailJS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "4XxlVDivuaPQERkxB", // کلید عمومی شما
+      });
+   })();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
