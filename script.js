@@ -6,16 +6,7 @@ const DEFAULT_PRODUCTS = [
   { id: 2, name: "کرم پودر", brand: "Golden Rose", code: "G-201", price: 480000, category: "Face Makeup", desc: "پوشش طبیعی و یکدست.", image: "images/cat-face-makeup.jpg" },
   { id: 3, name: "ریمل حجم‌دهنده", brand: "Essence", code: "E-301", price: 320000, category: "Eye and Eyebrow Makeup", desc: "حجم و کشیدگی فوق‌العاده.", image: "images/cat-eye-makeup.jpg" },
   { id: 4, name: "رژ لب مات", brand: "NOTE", code: "N-401", price: 250000, category: "Lip Makeup", desc: "رنگ ثابت و ماندگار.", image: "images/cat-lip-makeup.jpg" },
-  { id: 5, name: "لوسیون بدن", brand: "Vaseline", code: "V-501", price: 280000, category: "Body Care", desc: "آبرسانی عمیق.", image: "images/cat-body-care.jpg" },
-  { id: 6, name: "کرم موبر", brand: "Veet", code: "V-601", price: 150000, category: "Hair Removal and Shaving", desc: "مناسب پوست‌های حساس.", image: "images/cat-hair-removal.jpg" },
-  { id: 7, name: "شامپو کراتینه", brand: "Keratin", code: "K-701", price: 350000, category: "Hair Care", desc: "مناسب موهای آسیب دیده.", image: "images/cat-hair-care.jpg" },
-  { id: 8, name: "خمیر دندان", brand: "Oral-B", code: "O-801", price: 85000, category: "Oral and Dental Hygiene", desc: "سفیدکننده و ضد پوسیدگی.", image: "images/cat-oral-care.jpg" },
-  { id: 9, name: "نوار بهداشتی", brand: "My Lady", code: "M-901", price: 95000, category: "Women's Hygiene", desc: "جذب بالا و راحت.", image: "images/cat-womens-hygiene.jpg" },
-  { id: 10, name: "شامپو بدن", brand: "Dove", code: "D-011", price: 210000, category: "Personal Hygiene", desc: "پاک‌کنندگی ملایم.", image: "images/cat-personal-hygiene.jpg" },
-  { id: 11, name: "ادکلن زنانه", brand: "Chanel", code: "C-111", price: 4500000, category: "Perfumes and Fragrances", desc: "رایحه گلی و ماندگار.", image: "images/cat-perfumes.jpg" },
-  { id: 12, name: "لاک ناخن", brand: "NOTE", code: "N-121", price: 120000, category: "Nail Care and Nail Products", desc: "خشک سریع و ماندگار.", image: "images/cat-nail-care.jpg" },
-  { id: 13, name: "شامپو بچه", brand: "Sanosan", code: "S-131", price: 180000, category: "Baby and Child Care", desc: "شوینده ملایم بدون اشک.", image: "images/cat-baby-care.jpg" },
-  { id: 14, name: "براش آرایشی", brand: "ENZO", code: "E-141", price: 320000, category: "Makeup Tools and Accessories", desc: "براش پودر با موهای نرم.", image: "images/cat-makeup-tools.jpg" }
+  { id: 5, name: "لوسیون بدن", brand: "Vaseline", code: "V-501", price: 280000, category: "Body Care", desc: "آبرسانی عمیق.", image: "images/cat-body-care.jpg" }
 ];
 
 const CATEGORY_NAMES_FA = {
@@ -23,16 +14,7 @@ const CATEGORY_NAMES_FA = {
   "Face Makeup": "آرایش صورت",
   "Eye and Eyebrow Makeup": "آرایش چشم و ابرو",
   "Lip Makeup": "آرایش لب",
-  "Body Care": "مراقبت از بدن",
-  "Hair Removal and Shaving": "اصلاح مو و اپیلاسیون",
-  "Hair Care": "مراقبت از مو",
-  "Oral and Dental Hygiene": "بهداشت دهان و دندان",
-  "Women's Hygiene": "بهداشت بانوان",
-  "Personal Hygiene": "بهداشت شخصی",
-  "Perfumes and Fragrances": "عطر و خوشبوکننده",
-  "Nail Care and Nail Products": "مراقبت و محصولات ناخن",
-  "Baby and Child Care": "مراقبت از نوزاد و کودک",
-  "Makeup Tools and Accessories": "ابزار و لوازم آرایشی"
+  "Body Care": "مراقبت از بدن"
 };
 
 function getProductsDB() {
@@ -58,6 +40,11 @@ let PRODUCTS = getProductsDB();
 const KEYS = { cart: 'negin_cart', wish: 'negin_wishlist', users: 'negin_users', user: 'negin_current_user', theme: 'negin_theme' };
 const fmt = n => n.toLocaleString('fa-IR') + ' تومان';
 
+// تنظیمات EmailJS
+const EMAILJS_SERVICE_ID = 'service_hdsq05h';
+const EMAILJS_TEMPLATE_ID = 'template_grfghef';
+const EMAILJS_PUBLIC_KEY = '4XxlVDivuaPQERkxB';
+
 function showToast(msg) { 
   let t = document.getElementById('toast'); 
   if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } 
@@ -69,13 +56,12 @@ function showToast(msg) {
 function readLS(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } }
 function writeLS(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-
 /* ==========================================================
    ۲. اتصال به ربات تلگرام
    ========================================================== */
 function sendTelegramMessage(message) {
-  const BOT_TOKEN = '9023409058:AAG3VWZ7m9HOzv3fWJxK3zpexkJOV_MzKfQ'; // توکن ربات
-  const CHAT_ID = '8263676566'; // آیدی عددی شما
+  const BOT_TOKEN = '9023409058:AAG3VWZ7m9HOzv3fWJxK3zpexkJOV_MzKfQ'; 
+  const CHAT_ID = '8263676566'; 
   
   fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: 'POST',
@@ -83,7 +69,6 @@ function sendTelegramMessage(message) {
     body: JSON.stringify({ chat_id: CHAT_ID, text: message })
   }).catch(err => console.log('خطا در ارسال به تلگرام:', err));
 }
-
 
 /* ==========================================================
    ۳. سبد خرید و علاقه‌مندی‌ها
@@ -120,7 +105,6 @@ function toggleWishlist(id) {
   if (document.getElementById('wishlistGrid')) renderWishlist(); 
 }
 
-
 /* ==========================================================
    ۴. تم و نشانگرها
    ========================================================== */
@@ -144,7 +128,6 @@ function updateBadges() {
     b.textContent = getWishlist().length; 
   }); 
 }
-
 
 /* ==========================================================
    ۵. احراز هویت (ورود/ثبت‌نام)
@@ -198,7 +181,6 @@ function login({ email, password }) {
   writeLS(KEYS.user, { username: u.username, email: u.email }); 
   return { ok: true, msg: `✅ خوش آمدید ${u.username}!` }; 
 }
-
 
 /* ==========================================================
    ۶. رندر صفحات (محصولات، دسته‌بندی، سبد و...)
@@ -326,7 +308,6 @@ function initSlider() {
   setInterval(() => show(idx + 1), 5000); 
 }
 
-
 /* ==========================================================
    ۷. رویدادهای کلیک سراسری
    ========================================================== */
@@ -343,14 +324,10 @@ document.addEventListener('click', e => {
   if (rem) { removeFromCart(parseInt(rem.dataset.remove)); showToast('🗑️ حذف شد'); return; }
 });
 
-
 /* ==========================================================
-   ۸. راه‌اندازی اولیه، اسلایدر لاگین، فرم تماس و پنل مدیریت
+   ۸. راه‌اندازی اولیه
    ========================================================== */
-let editingProductId = null; // برای تشخیص حالت ویرایش در پنل ادمین
-
 document.addEventListener('DOMContentLoaded', () => { 
-  // راه‌اندازی تم، نشانگرها و صفحات
   applyTheme(); 
   updateBadges(); 
   updateUserDisplay(); 
@@ -363,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeBtn = document.getElementById('themeBtn'); 
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
-  // --- منطق اسلایدر ورود و ثبت‌نام ---
+  // اسلایدر ورود و ثبت‌نام
   const btnLoginTab = document.getElementById('btnLoginTab');
   const btnRegisterTab = document.getElementById('btnRegisterTab');
   const authSlider = document.getElementById('authSlider');
@@ -374,7 +351,6 @@ document.addEventListener('DOMContentLoaded', () => {
       btnLoginTab.classList.add('active');
       btnRegisterTab.classList.remove('active');
     });
-
     btnRegisterTab.addEventListener('click', () => {
       authSlider.classList.add('show-register');
       btnRegisterTab.classList.add('active');
@@ -382,32 +358,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- منطق ارسال فرم‌های ورود و ثبت‌نام ---
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
     loginForm.addEventListener('submit', e => {
-      e.preventDefault(); const msg = document.getElementById('loginMsg'); const email = loginForm.email.value.trim(); const pass = loginForm.password.value;
-      if (!email || !pass) return setFormMsg(msg, '⚠️ همه فیلدها را پر کنید', 'error');
-      const res = login({ email, password: pass }); setFormMsg(msg, res.msg, res.ok ? 'success' : 'error');
-      if (res.ok) { updateUserDisplay(); setTimeout(() => { const r = new URLSearchParams(location.search).get('redirect'); location.href = r || 'index.html'; }, 1200); }
+      e.preventDefault(); 
+      const msg = document.getElementById('loginMsg'); 
+      const email = loginForm.email.value.trim(); 
+      const pass = loginForm.password.value;
+      if (!email || !pass) { msg.textContent = '⚠️ فیلدها را پر کنید'; msg.className = 'form-msg error'; return; }
+      const res = login({ email, password: pass }); 
+      msg.textContent = res.msg; 
+      msg.className = 'form-msg ' + (res.ok ? 'success' : 'error');
+      if (res.ok) { updateUserDisplay(); setTimeout(() => { location.href = 'index.html'; }, 1200); }
     });
   }
 
   const regForm = document.getElementById('registerForm');
   if (regForm) {
     regForm.addEventListener('submit', e => {
-      e.preventDefault(); const msg = document.getElementById('registerMsg'); const u = regForm.username.value.trim(); const em = regForm.email.value.trim(); const p1 = regForm.password.value; const p2 = regForm.confirm.value;
-      if (!u || !em || !p1 || !p2) return setFormMsg(msg, '⚠️ همه فیلدها را پر کنید', 'error');
-      if (u.length < 3) return setFormMsg(msg, '⚠️ نام کاربری حداقل ۳ کاراکتر', 'error');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return setFormMsg(msg, '⚠️ ایمیل معتبر نیست', 'error');
-      if (p1.length < 6) return setFormMsg(msg, '⚠️ رمز حداقل ۶ کاراکتر', 'error');
-      if (p1 !== p2) return setFormMsg(msg, '⚠️ رمزها یکسان نیستند', 'error');
-      const res = register({ username: u, email: em, password: p1 }); setFormMsg(msg, res.msg, res.ok ? 'success' : 'error');
-      if (res.ok) { updateUserDisplay(); setTimeout(() => location.href = 'index.html', 1200); }
+      e.preventDefault(); 
+      const msg = document.getElementById('registerMsg'); 
+      const u = regForm.username.value.trim(); 
+      const em = regForm.email.value.trim(); 
+      const p1 = regForm.password.value; 
+      const p2 = regForm.confirm.value;
+      
+      if (!u || !em || !p1 || !p2) { msg.textContent = '⚠️ فیلدها را پر کنید'; msg.className = 'form-msg error'; return; }
+      if (u.length < 3) { msg.textContent = '⚠️ نام کاربری حداقل ۳ کاراکتر'; msg.className = 'form-msg error'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = '⚠️ ایمیل معتبر نیست'; msg.className = 'form-msg error'; return; }
+      if (p1.length < 6) { msg.textContent = '⚠️ رمز حداقل ۶ کاراکتر'; msg.className = 'form-msg error'; return; }
+      if (p1 !== p2) { msg.textContent = '⚠️ رمزها یکسان نیستند'; msg.className = 'form-msg error'; return; }
+      
+      const res = register({ username: u, email: em, password: p1 }); 
+      msg.textContent = res.msg; 
+      msg.className = 'form-msg ' + (res.ok ? 'success' : 'error');
+      if (res.ok) { updateUserDisplay(); setTimeout(() => { location.href = 'index.html'; }, 1200); }
     });
   }
 
-  // --- منطق فرم تماس با ما (اتصال به تلگرام) ---
+  // --- فرم تماس با ما (اتصال به تلگرام و ایمیل) ---
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', e => {
@@ -420,126 +409,30 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!name || !email || !text) return setFormMsg(msgEl, '⚠️ همه فیلدها را پر کنید', 'error');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setFormMsg(msgEl, '⚠️ ایمیل معتبر نیست', 'error');
       
-      setFormMsg(msgEl, '✅ پیام شما ارسال شد. به‌زودی پاسخ می‌دهیم.', 'success'); 
+      setFormMsg(msgEl, '⏳ در حال ارسال...', 'success'); 
       
-      // 👇 ارسال پیام فرم تماس به تلگرام
+      // ارسال تلگرام
       sendTelegramMessage(`📬 پیام جدید از فرم تماس!\n\n👤 نام: ${name}\n📧 ایمیل: ${email}\n📝 متن: ${text}`);
-      
-      contactForm.reset();
-    });
-  }
 
-  // --- منطق پنل مدیریت (admin.html) ---
-  const adminList = document.getElementById('adminProductList');
-  if (adminList) {
-    const renderAdmin = () => {
-      adminList.innerHTML = '';
-      let stored = localStorage.getItem('negin_products');
-      let currentProducts = stored ? JSON.parse(stored) : [];
-
-      if (!currentProducts || currentProducts.length === 0) {
-          currentProducts = DEFAULT_PRODUCTS; 
-          localStorage.setItem('negin_products', JSON.stringify(currentProducts));
+      // ارسال ایمیل
+      if (typeof emailjs !== 'undefined') {
+          emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            name: name, email: email, message: text
+          }).then(() => {
+            setFormMsg(msgEl, '✅ پیام شما ارسال شد.', 'success');
+            contactForm.reset();
+          }).catch((error) => {
+            setFormMsg(msgEl, '✅ پیام شما ثبت شد (خطا در ایمیل خودکار).', 'success');
+            contactForm.reset();
+          });
+      } else {
+          setTimeout(() => {
+              setFormMsg(msgEl, '✅ پیام شما با موفقیت ثبت شد.', 'success');
+              contactForm.reset();
+          }, 1000);
       }
-
-      currentProducts.forEach(p => {
-        adminList.innerHTML += `
-          <div style="display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); padding: 10px; border-radius: 10px; background:#fff; margin-bottom: 5px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <img src="${p.image}" style="width: 40px; height: 40px; border-radius: 5px; object-fit: cover;" onerror="this.src='images/logo.png'">
-              <div>
-                <span style="font-weight: bold; display: block; color: #333;">${p.name}</span>
-                <span style="font-size: 12px; color: var(--gray);">${p.brand || '---'} | ${p.code || '---'}</span>
-              </div>
-            </div>
-            <div style="display: flex; gap: 5px;">
-              <button type="button" onclick="editProduct(${p.id})" style="background: #2196F3; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-family: inherit;">ویرایش</button>
-              <button type="button" onclick="deleteProduct(${p.id})" style="background: #ff4d4f; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-family: inherit;">حذف</button>
-            </div>
-          </div>
-        `;
-      });
-    };
-    renderAdmin();
-
-    const form = document.getElementById('addProductForm');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        let stored = localStorage.getItem('negin_products');
-        let currentProducts = stored ? JSON.parse(stored) : [...DEFAULT_PRODUCTS];
-
-        if (editingProductId) {
-          const index = currentProducts.findIndex(p => p.id === editingProductId);
-          if (index !== -1) {
-            currentProducts[index] = {
-              ...currentProducts[index],
-              name: document.getElementById('pName').value,
-              price: Number(document.getElementById('pPrice').value),
-              category: document.getElementById('pCategory').value,
-              brand: document.getElementById('pBrand').value || "نامشخص",
-              image: document.getElementById('pImage').value,
-              desc: document.getElementById('pDesc').value
-            };
-          }
-          showToast('✅ تغییرات ذخیره شد!');
-          editingProductId = null; 
-          form.querySelector('button[type="submit"]').textContent = 'ثبت محصول'; 
-        } else {
-          const newProduct = { 
-            id: Date.now(), 
-            name: document.getElementById('pName').value, 
-            price: Number(document.getElementById('pPrice').value), 
-            category: document.getElementById('pCategory').value, 
-            brand: document.getElementById('pBrand').value || "نامشخص", 
-            code: "NEW-" + Math.floor(Math.random() * 1000), 
-            image: document.getElementById('pImage').value, 
-            desc: document.getElementById('pDesc').value, 
-            tag: "جدید" 
-          };
-          currentProducts.push(newProduct);
-          showToast('✅ محصول ثبت شد!');
-        }
-        
-        localStorage.setItem('negin_products', JSON.stringify(currentProducts));
-        PRODUCTS = currentProducts; 
-        form.reset(); 
-        renderAdmin(); 
-      });
-    }
+    });
   }
 });
 
-// توابع کمکی برای فرم‌ها
 function setFormMsg(el, msg, type) { el.textContent = msg; el.className = 'form-msg ' + (type || ''); }
-
-// توابع سراسری برای دکمه‌های پنل ادمین
-window.editProduct = function(id) {
-  let currentProducts = JSON.parse(localStorage.getItem('negin_products')) || PRODUCTS;
-  const product = currentProducts.find(p => p.id === id);
-  if (!product) return;
-
-  document.getElementById('pName').value = product.name;
-  document.getElementById('pPrice').value = product.price;
-  document.getElementById('pCategory').value = product.category;
-  document.getElementById('pBrand').value = product.brand || '';
-  document.getElementById('pImage').value = product.image;
-  document.getElementById('pDesc').value = product.desc;
-
-  editingProductId = id;
-  const submitBtn = document.querySelector('#addProductForm button[type="submit"]');
-  if (submitBtn) submitBtn.textContent = 'ذخیره تغییرات';
-  document.getElementById('addProductForm').scrollIntoView({ behavior: 'smooth' });
-};
-
-window.deleteProduct = function(id) {
-  if (confirm('آیا از حذف این محصول مطمئن هستید؟')) {
-    let currentProducts = JSON.parse(localStorage.getItem('negin_products')) || PRODUCTS;
-    currentProducts = currentProducts.filter(p => p.id !== id);
-    if(currentProducts.length === 0) currentProducts = DEFAULT_PRODUCTS; 
-
-    localStorage.setItem('negin_products', JSON.stringify(currentProducts));
-    showToast('🗑️ محصول حذف شد.');
-    location.reload(); 
-  }
-};
