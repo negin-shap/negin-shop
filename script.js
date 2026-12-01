@@ -58,11 +58,6 @@ let PRODUCTS = getProductsDB();
 const KEYS = { cart: 'negin_cart', wish: 'negin_wishlist', users: 'negin_users', user: 'negin_current_user', theme: 'negin_theme' };
 const fmt = n => n.toLocaleString('fa-IR') + ' تومان';
 
-// تنظیمات EmailJS
-const EMAILJS_SERVICE_ID = 'service_hdsq05h';
-const EMAILJS_TEMPLATE_ID = 'template_grfghef';
-const EMAILJS_PUBLIC_KEY = '4XxlVDivuaPQERkxB';
-
 function showToast(msg) { 
   let t = document.getElementById('toast'); 
   if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } 
@@ -74,12 +69,13 @@ function showToast(msg) {
 function readLS(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } }
 function writeLS(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
+
 /* ==========================================================
    ۲. اتصال به ربات تلگرام
    ========================================================== */
 function sendTelegramMessage(message) {
-  const BOT_TOKEN = '9023409058:AAG3VWZ7m9HOzv3fWJxK3zpexkJOV_MzKfQ'; 
-  const CHAT_ID = '8263676566'; 
+  const BOT_TOKEN = '9023409058:AAG3VWZ7m9HOzv3fWJxK3zpexkJOV_MzKfQ'; // توکن ربات
+  const CHAT_ID = '8263676566'; // آیدی عددی شما
   
   fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
     method: 'POST',
@@ -87,6 +83,7 @@ function sendTelegramMessage(message) {
     body: JSON.stringify({ chat_id: CHAT_ID, text: message })
   }).catch(err => console.log('خطا در ارسال به تلگرام:', err));
 }
+
 
 /* ==========================================================
    ۳. سبد خرید و علاقه‌مندی‌ها
@@ -123,6 +120,7 @@ function toggleWishlist(id) {
   if (document.getElementById('wishlistGrid')) renderWishlist(); 
 }
 
+
 /* ==========================================================
    ۴. تم و نشانگرها
    ========================================================== */
@@ -146,6 +144,7 @@ function updateBadges() {
     b.textContent = getWishlist().length; 
   }); 
 }
+
 
 /* ==========================================================
    ۵. احراز هویت (ورود/ثبت‌نام)
@@ -199,6 +198,7 @@ function login({ email, password }) {
   writeLS(KEYS.user, { username: u.username, email: u.email }); 
   return { ok: true, msg: `✅ خوش آمدید ${u.username}!` }; 
 }
+
 
 /* ==========================================================
    ۶. رندر صفحات (محصولات، دسته‌بندی، سبد و...)
@@ -326,6 +326,7 @@ function initSlider() {
   setInterval(() => show(idx + 1), 5000); 
 }
 
+
 /* ==========================================================
    ۷. رویدادهای کلیک سراسری
    ========================================================== */
@@ -342,12 +343,14 @@ document.addEventListener('click', e => {
   if (rem) { removeFromCart(parseInt(rem.dataset.remove)); showToast('🗑️ حذف شد'); return; }
 });
 
+
 /* ==========================================================
-   ۸. راه‌اندازی اولیه، لاگین، فرم تماس و پنل مدیریت
+   ۸. راه‌اندازی اولیه، اسلایدر لاگین، فرم تماس و پنل مدیریت
    ========================================================== */
-let editingProductId = null; 
+let editingProductId = null; // برای تشخیص حالت ویرایش در پنل ادمین
 
 document.addEventListener('DOMContentLoaded', () => { 
+  // راه‌اندازی تم، نشانگرها و صفحات
   applyTheme(); 
   updateBadges(); 
   updateUserDisplay(); 
@@ -360,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeBtn = document.getElementById('themeBtn'); 
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
-  // --- اسلایدر ورود و ثبت‌نام ---
+  // --- منطق اسلایدر ورود و ثبت‌نام ---
   const btnLoginTab = document.getElementById('btnLoginTab');
   const btnRegisterTab = document.getElementById('btnRegisterTab');
   const authSlider = document.getElementById('authSlider');
@@ -371,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnLoginTab.classList.add('active');
       btnRegisterTab.classList.remove('active');
     });
+
     btnRegisterTab.addEventListener('click', () => {
       authSlider.classList.add('show-register');
       btnRegisterTab.classList.add('active');
@@ -378,6 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- منطق ارسال فرم‌های ورود و ثبت‌نام ---
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
     loginForm.addEventListener('submit', e => {
@@ -402,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- فرم تماس با ما (اتصال به تلگرام و ایمیل) ---
+  // --- منطق فرم تماس با ما (اتصال به تلگرام) ---
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', e => {
@@ -415,26 +420,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!name || !email || !text) return setFormMsg(msgEl, '⚠️ همه فیلدها را پر کنید', 'error');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setFormMsg(msgEl, '⚠️ ایمیل معتبر نیست', 'error');
       
-      setFormMsg(msgEl, '⏳ در حال ارسال...', 'success'); 
+      setFormMsg(msgEl, '✅ پیام شما ارسال شد. به‌زودی پاسخ می‌دهیم.', 'success'); 
       
-      // ۱. ارسال ایمیل
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        name: name, email: email, message: text
-      }).then(() => {
-        setFormMsg(msgEl, '✅ پیام شما ارسال شد. ایمیل تأیید برای شما ارسال شد.', 'success');
-        contactForm.reset();
-      }).catch((error) => {
-        console.error('خطا در ارسال ایمیل:', error);
-        setFormMsg(msgEl, '⚠️ خطا در ارسال ایمیل خودکار. اما پیام شما ثبت شد.', 'error');
-        contactForm.reset();
-      });
-      
-      // ۲. ارسال تلگرام
+      // 👇 ارسال پیام فرم تماس به تلگرام
       sendTelegramMessage(`📬 پیام جدید از فرم تماس!\n\n👤 نام: ${name}\n📧 ایمیل: ${email}\n📝 متن: ${text}`);
+      
+      contactForm.reset();
     });
   }
 
-  // --- پنل مدیریت ---
+  // --- منطق پنل مدیریت (admin.html) ---
   const adminList = document.getElementById('adminProductList');
   if (adminList) {
     const renderAdmin = () => {
@@ -515,8 +510,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// توابع کمکی برای فرم‌ها
 function setFormMsg(el, msg, type) { el.textContent = msg; el.className = 'form-msg ' + (type || ''); }
 
+// توابع سراسری برای دکمه‌های پنل ادمین
 window.editProduct = function(id) {
   let currentProducts = JSON.parse(localStorage.getItem('negin_products')) || PRODUCTS;
   const product = currentProducts.find(p => p.id === id);
